@@ -21,9 +21,9 @@ app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024 #max size 10 Mo
 
 def allowed_file(filename):
 	return '.' in filename and \
-		   filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+		filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
-	
+
 def cleanData(session):
 	#supprime le dossier de la session 'session'
 	rmtree(os.path.join(app.config['UPLOAD_FOLDER'], session))

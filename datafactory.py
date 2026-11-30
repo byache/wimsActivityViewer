@@ -456,8 +456,8 @@ def data_factory(file,feuille,dirpath):
 				except:
 					content = []
 			
-			#données à envoyer à la vue pour affichage (on se limite à 50 sessions d'examen et à 50 exos par examen)
-			nbses = 50 #(nombre de sessions max prises en compte pour cet examen) --> à affiner en récupérant le vrai nombre de sessions ?
+			#données à envoyer à la vue pour affichage (on se limite à 100 sessions d'examen et à 100 exos par examen)
+			nbses = 100 #(nombre de sessions max prises en compte pour cet examen) --> à affiner en récupérant le vrai nombre de sessions ?
 			listsession=[[] for i in range(nbses)] #un élément par session. Cet élément va contenir une liste "nom,date,heure de sessions"
 			note=0 # va contenir la meilleure note
 			ses=" " #mémoire du numéro de la session en cours
@@ -469,7 +469,7 @@ def data_factory(file,feuille,dirpath):
 				line = LigneLogExam(content[numline])
 				if(line.exam in examen):
 					exo = line.exercise
-					if(exo > len(listsession)): #il y avait plus de 50 exos dans la feuille mettre un message d'erreur sur la page ?
+					if(exo > len(listsession)): #il y avait plus de 100 exos dans la feuille mettre un message d'erreur sur la page ?
 						print(
 							"Attention : exercices non pris en compte car le nombre maximum se limite à " +
 							len(listsession) +
@@ -477,12 +477,13 @@ def data_factory(file,feuille,dirpath):
 
 					if str(line.session) != str(ses): #on a changé de session
 						j+=1
+						if(j>len(listsession)):
+							print("Attention, il y a trop de sessions et certaines n'ont pas été prises en compte (nombre max pris en compte : "+len(listsession)+" )") 
 						ses = line.session 
 						debses=line.time
 						totalnoteses=0 #total des notes (IL FAUDRA PR>ENDRE EN COMPTE LES COEFF PLUS> TARD...)
 						nbex=cntnbex(file,'E',line.exam+1)
 						totalcoeffses=nbex #total des coeff (POUR LE MOMENT TOUJOURS DES 1...)
-					
 						listsession[j].append({'date' : line.date ,  'heure' : line.timetext ,'data' :[""]*(nbex),'note' : 0, 'nom' : listenoms[1][line.exam-1][1]}) 
 						#listsession[j] contient la liste des {date,heure de début,liste des références des exos,données d'activité} des sessions sur la session j
 
@@ -545,7 +546,7 @@ def data_factory(file,feuille,dirpath):
 					content = []
 			
 	
-			#données à envoyer à la vue pour affichage (on se limite à 50 exos)
+			#données à envoyer à la vue pour affichage (on se limite à 100 exos)
 			listsession=[[] for i in range(nbex)] #un élément par exo. Cet élément va contenir une liste de dates de sessions
 			listdata=[[] for i in range(nbex)] #un élément par exo. Cet élément va contenir une liste de données à afficher
 			listscores=[[] for i in range(nbex)] #un élément par exo. Cet élément va contenir la liste des scores obtenus à cet exo, dans l'ordre
@@ -564,7 +565,7 @@ def data_factory(file,feuille,dirpath):
 				line = LigneLog(content[numline])
 				if(line.sheet == feuille):
 					exo = line.exercise
-					if(exo > len(listdata)): #il y avait plus de 50 exos dans la feuille mettre un message d'erreur sur la page ?
+					if(exo > len(listdata)): #il y avait plus de 100 exos dans la feuille mettre un message d'erreur sur la page ?
 						print(
 							"Attention : exercices non pris en compte car le nombre maximum se limite à " +
 							len(listdata) +
